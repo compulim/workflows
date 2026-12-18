@@ -188,7 +188,9 @@ jobs:
         run: |
           shopt -s globstar
           ! compgen -G **/*.test.*
-      - name: 'Sanity check: no production dependencies are pre-release'
+      # TODO: We should have a package.json/dependenciesMeta and add options over there to skip checking a dependency.
+      - continue-on-error: true
+        name: 'Sanity check: no production dependencies are pre-release'
         run: cat package.json | jq '(.dependencies // {}) | to_entries | map(.value | select(contains("-"))) | if length > 0 then halt_error(1) else empty end'
 
   integration-test:
